@@ -158,7 +158,7 @@ dialog{margin:auto;border-radius:8px}}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tile{overflow:hidden;display:flex;flex-direction:column;padding:10px;border:1px solid #a9b8e88c;border-radius:22px;background:linear-gradient(160deg,#8fa3cf73,#52639a66 55%,#3a487d80);color:#fff;text-decoration:none}
 .big{grid-column:1/-1;transition:transform .18s,border-color .18s}
-.big:hover{transform:translateY(-3px);border-color:#fff}.big:active{transform:scale(.98)}
+@media(hover:hover){.big:hover{transform:translateY(-3px);border-color:#fff}}.big:active{transform:scale(.98)}
 .start :focus-visible{outline-color:#fff}
 .tile .art{display:block;overflow:visible;width:100%;height:clamp(190px,34vw,320px)}
 .free .art{height:clamp(92px,16vw,150px);color:#c3cdf0;opacity:.6}.free{background:#ffffff0f;border-color:#a9b8e859}
@@ -166,6 +166,26 @@ dialog{margin:auto;border-radius:8px}}
 .free .lab{border-color:#a9b8e859;flex:1}
 .lab b,.lab small{display:block}.lab b{font-size:clamp(20px,3vw,25px);line-height:1.2;font-weight:600}.lab small{font-size:16px;line-height:1.35;color:#dfe6fb}
 .free b{font-size:17px}.free small{font-size:14px}
+/* Tablets, abgestimmt auf Lenovo Idea Tab TB336FU (11 Zoll, 16:10, etwa 1280 x 800 im Browser) */
+@media(min-width:601px) and (max-width:900px){.top p{display:none}}
+@media(min-width:760px){
+.start{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:600px;max-height:1300px;padding-block:22px 24px}
+.start>*{width:100%;max-width:1160px}.start header{margin-bottom:16px}.startlogo{width:270px}
+.tiles{flex:1;min-height:0;grid-template-rows:minmax(0,1.75fr) minmax(0,1fr)}
+.tile .art,.free .art{flex:1;min-height:0;height:auto}.free .lab{flex:none}
+#matrix{padding-right:0;padding-bottom:0}#matrix.one{overflow:visible}
+#matrix table{width:100%;table-layout:fixed}#matrix td,#matrix th{width:auto;min-width:0}
+#matrix th:first-child{width:46px}#matrix thead th:nth-child(22){width:38px}
+#matrix td.hit{font-size:19px}
+dialog{width:min(960px,94vw);height:min(1080px,92dvh)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;grid-auto-rows:max-content}.list button:nth-child(odd){border-right:1px solid var(--line)}.list p{grid-column:1/-1}}
+@media(min-width:760px) and (max-width:1079px){
+.app{grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto 1fr}main{display:contents}
+.pick{grid-area:1/1;border-bottom:1px solid var(--line)}#out,#start{grid-area:1/2}.tabsec{grid-area:2/1/3/3}
+#matrix th{font-size:13px;letter-spacing:-.2px}}
+@media(min-width:1080px){.app{grid-template-columns:312px minmax(0,1fr)}}
+@media(min-width:760px){.pick{padding-inline:max(16px,min(2.4vw,18px))}.pick .slot{gap:10px}.slot small{white-space:nowrap}}
+@media(min-width:1080px) and (max-height:860px){#matrix td,#matrix th{height:25px;line-height:1}.top{padding-block:8px}.logo{height:58px;width:188px}}
 /* Logo-Animation beim Öffnen */
 .intro{position:fixed;inset:0;z-index:99;display:none;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#2a3588 0,#10163f 48%,#070a1e 100%);cursor:pointer}
 .play .intro{display:grid;animation:weg .45s 2.35s ease-in forwards}
@@ -251,7 +271,7 @@ dialog{margin:auto;border-radius:8px}}
 <div><span class="sym y">Nr.</span><p><b>Eingeschränkt erlaubt</b><br>Die Bedingungen zur Nummer aus Tabelle 12 werden angezeigt.</p></div>
 <div><span class="sym r">−</span><p><b>Separatlagerung erforderlich</b><br>Unterschiedliche Lagerabschnitte, mindestens 90 Minuten Feuerwiderstand.</p></div>
 </div></section>
-<section class="sec"><details id="tab"><summary>Tabelle 12 komplett ansehen</summary><p class="cross" id="cross" hidden></p><div class="scroll" id="matrix" tabindex="0" role="region" aria-label="Zusammenlagerungstabelle"></div>
+<section class="sec tabsec"><details id="tab"><summary>Tabelle 12 komplett ansehen</summary><p class="cross" id="cross" hidden></p><div class="scroll" id="matrix" tabindex="0" role="region" aria-label="Zusammenlagerungstabelle"></div>
 <dl class="legend"><dt class="r">−</dt><dd>Separatlagerung erforderlich</dd><dt class="y">Nr.</dt><dd>Zusammenlagerung eingeschränkt erlaubt, siehe Bedingungen zur Nummer</dd><dt class="g">+</dt><dd>Zusammenlagerung erlaubt</dd><dt class="star">*</dt><dd>Zuordnung der Lagerklassen 10, 11, 12 und 13 ist optional</dd></dl></details>
 <p class="src">Grundlage: TRGS 510, Ausgabe Dezember 2020, Fassung 16.02.2021, Abschnitt 13. Die Anwendung bildet Tabelle 12 ab und ersetzt keine Gefährdungsbeurteilung.</p></section>
 </main></div>
@@ -452,7 +472,7 @@ $('dlg').addEventListener('close',()=>{while(sel.length<2)sel.push(null);multi=f
 $('close').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
-if(innerWidth>=1080)$('tab').open=true;
+if(innerWidth>=760)$('tab').open=true;
 // Startseite und Anwendungen; weitere Kacheln hier mit ihrem Hash eintragen
 const VIEWS={zusammenlagerung:'view-check'};
 const introEnd=()=>{document.body.classList.remove('play')};

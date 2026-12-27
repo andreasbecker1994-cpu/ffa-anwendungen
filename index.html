@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>FfA Anwendungen</title>
+<meta name="description" content="FfA Fachberatung für Arbeitssicherheit: Zusammenlagerungscheck nach TRGS 510">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10163f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FfA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14191d);--side:light-dark(#f1f3f4,#1b2126);--ink:light-dark(#1a2126,#e9edf0);--soft:light-dark(#55616a,#a7b3bb);--line:light-dark(#d5dadd,#343e46);--edge:light-dark(#8b969e,#6d7a84);
+--act:light-dark(#252f77,#4d5bc0);--link:light-dark(#252f77,#aab4f5);--pick:light-dark(#e8eaf6,#262d5c);
+--g:light-dark(#1a7a48,#1f8650);--gt:light-dark(#e4f3ea,#173626);--y:#f4c91b;--yt:light-dark(#fdf5d3,#3a3212);--r:light-dark(#b4231a,#b92c22);--rt:light-dark(#fbe9e7,#421d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.plate,.sym,td,th{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:12px max(16px,2.4vw);background:#fff;color:#252f77;border-bottom:3px solid #252f77}
+.logo{flex:none;display:block;width:216px;height:67px}
+.top h1{flex:1 0 auto;padding-left:24px;border-left:1px solid #c5c9de;font-size:22px;line-height:44px;font-weight:600}
+.top p{font-size:14px;color:#4f5670}
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+.pick{background:var(--side);padding:20px max(16px,2.4vw) 16px;border-bottom:1px solid var(--line)}
+.pick h2{font-size:18px;font-weight:600;margin-bottom:12px}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.slot{flex:1;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 12px 8px 8px;border:1px solid var(--edge);border-radius:4px;background:var(--bg);text-align:left}
+.slot:hover,.chips button:hover .plate,.add:hover{border-color:var(--link)}
+.slot>span:nth-child(2){flex:1}
+.slot::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.plate{flex:none;display:inline-grid;place-items:center;width:60px;height:36px;border:1px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink);font-size:18px;font-weight:600;line-height:1}
+.empty .plate{border:1px dashed var(--edge);color:var(--soft);font-weight:500;font-size:15px}
+.slot small{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
+.slot b{display:block;font-weight:500;line-height:1.3}
+.x{flex:none;width:44px;border:1px solid var(--edge);border-radius:4px;background:var(--bg);font-size:20px;color:var(--soft)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-bottom:8px}
+.chips button{padding:0;border:0;background:none}.chips .plate{width:100%;height:44px;border-color:var(--edge)}
+.add{width:100%;min-height:44px;border:1px solid var(--edge);border-radius:4px;background:none;font-weight:500;color:var(--link)}
+.go{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:4px;background:var(--act);color:#fff;font-weight:600}
+.go:hover:not(:disabled){filter:brightness(1.12)}
+.go:disabled{background:var(--line);color:var(--soft);cursor:default}
+.reset{display:block;min-height:44px;margin:4px auto 0;padding:0 12px;border:0;background:none;font-size:15px;color:var(--link)}
+.out{outline:0}
+.sym{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:3px;font-size:18px;font-weight:600;line-height:1}
+.g{background:var(--g);color:#fff}.y{background:var(--y);color:#1a2126}.r{background:var(--r);color:#fff}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center;padding:20px max(16px,2.4vw)}
+.verdict .sym{grid-row:span 2;width:52px;height:52px;border:2px solid;font-size:34px}
+.verdict h2{font-size:clamp(23px,6vw,30px);line-height:1.15;font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.sum div{padding:12px max(12px,1.4vw)}.sum div:first-child{padding-left:max(16px,2.4vw)}
+.sum div+div{border-left:1px solid var(--line)}
+.sum b{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:600;line-height:1.2}
+.sum b::before{content:"";width:12px;height:12px;border-radius:2px;background:var(--c)}
+.sum small{font-size:14px;line-height:1.3;color:var(--soft);display:block}
+.sec{padding:24px max(16px,2.4vw);border-bottom:1px solid var(--line)}
+.sec h2{font-size:20px;line-height:1.25;font-weight:600;margin-bottom:12px}
+.sec h3{font-size:16px;font-weight:600;margin:14px 0 4px}
+.sec p+p,.sec p+ul,.sec p+ol,.sec ul+p,.sec ol+p{margin-top:8px}
+.sec ul,.sec ol{padding-left:22px}.sec li+li{margin-top:4px}
+.sec p,.sec li{max-width:72ch}
+.pairs{display:grid;gap:18px}
+.pairs p{margin-top:4px;font-weight:600}
+.pair{display:grid;grid-template-columns:76px minmax(16px,44px) 48px minmax(16px,44px) 76px;align-items:center}
+.pair .plate{width:76px;height:52px;border:3px solid #12181d;border-radius:4px;background:#fff;color:#12181d;font-size:26px;font-weight:700}
+.pair i{height:8px}
+.pair .sym{width:48px;height:48px;border-radius:50%;font-size:32px;font-weight:700}
+.pair .g{background:#1fc873;color:#12181d}.pair .y{background:#fde93b;color:#12181d}.pair .r{background:#c9260b;color:#fff}
+.cond{margin-top:18px}
+.cond header{display:flex;gap:12px;align-items:center;margin-bottom:6px;font-weight:600}
+.cond header b{font-weight:600}
+details.cond{margin:0;border-top:1px solid var(--line)}details.cond:last-child{border-bottom:1px solid var(--line)}
+details.cond[open]{padding-bottom:16px}details.cond summary{min-height:52px;color:var(--ink)}
+dl{margin:10px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600;padding-right:20px}
+.src{font-size:14px;color:var(--soft)}
+.key{display:grid;gap:14px}
+.key div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.key .sym{width:44px;height:44px;font-size:24px}.key .y{font-size:18px}
+.key b{font-weight:600}.key p{font-size:15px}
+summary{min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;color:var(--link);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+/* Matrix in Farben und Aufbau wie Tabelle 12 der TRGS 510 */
+.scroll{overflow-x:auto;margin:4px 0 14px;padding:0 10px 10px 0}
+table{border-collapse:separate;border-spacing:1px;border:1px solid #000;background:#000;color:#000;font-size:15px;text-align:center}
+td,th{width:35px;min-width:35px;height:32px;padding:0;font-weight:400;background:#fff}
+th{font-size:14px;white-space:nowrap}th:first-child{min-width:46px}thead th:first-child{font-weight:700}
+th.opt{font-style:italic}
+tbody th,thead th:first-child{position:sticky;left:0;z-index:3}
+td.g{background:#00cc66;color:#000}td.y{background:#fefa4c;color:#000}td.r{background:#f84d08;color:#000}
+td.hit{position:relative;z-index:1;font-size:20px;font-weight:700;box-shadow:0 0 0 4px #252f77,inset 0 0 0 2px #fff}
+.one td.hit{z-index:2;font-size:26px;box-shadow:0 0 0 2px #fff,0 0 0 7px #252f77}
+.legend{display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 12px;align-items:center;margin:0 0 14px;border:0;font-size:15px}
+.legend dt,.legend dd{padding:0;border:0}
+.legend dt{height:28px;display:grid;place-items:center;font-weight:400;border:1px solid #000;color:#000}
+.legend .g{background:#00cc66;color:#000}.legend .y{background:#fefa4c;color:#000}.legend .r{background:#f84d08;color:#000}.legend dt.star{border:0;color:inherit}
+.cross{font-weight:500;margin-bottom:8px}
+.zones{display:grid;gap:10px;margin-top:12px}
+.zone{border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);overflow:hidden}
+.zone h3{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin:0;padding:7px 12px;font-size:15px;background:var(--side)}
+.zone h3 span{font-weight:500}
+.zone.g0 h3{background:var(--gt)}.zone.y h3{background:var(--yt)}
+.zone>div{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
+.zone .plate{width:54px;height:32px;font-size:16px;border-color:var(--edge)}
+.zone p,.zone details{padding:0 12px;font-size:15px}.zone p{padding-bottom:10px}.zone p b{font-weight:600}
+.zone details{border-top:1px solid var(--line)}.zone details[open]{padding-bottom:12px}
+.zone details p{padding-left:0;padding-right:0}
+.alt{margin-top:24px}.alt h3,.few h3{margin:0 0 2px}
+.sec details .pairs{margin:8px 0 16px}
+dialog{width:min(640px,100%);max-width:100%;height:min(820px,92dvh);max-height:none;margin:auto auto 0;padding:0;border:0;border-radius:8px 8px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0b1115a6}
+dialog[open]{display:flex;flex-direction:column}
+.dh{padding:12px 16px;border-bottom:1px solid var(--line)}
+.dh>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.dh h2{font-size:19px;font-weight:600}
+#close{min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--act);color:#fff;font-weight:600}
+input{width:100%;height:46px;padding:0 12px;border:1px solid var(--edge);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tools button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:none;font-size:15px;font-weight:500;color:var(--link)}
+.list{overflow-y:auto;flex:1;overscroll-behavior:contain;padding-bottom:20px}
+.list button{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;width:100%;min-height:56px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.list button:hover{background:var(--side)}
+.multi .list button{grid-template-columns:24px 60px minmax(0,1fr)}
+.tick{order:-1;display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--edge);border-radius:3px;font-size:15px;font-weight:700;line-height:1;color:#fff}
+.list button[aria-pressed=true]{background:var(--pick)}[aria-pressed=true] .tick{background:var(--act);border-color:var(--act)}
+.list b{display:block;font-weight:500;line-height:1.3}.list small{display:block;font-size:14px;line-height:1.35;color:var(--soft)}
+.list p{padding:14px 16px}
+@media(max-width:600px){.logo{width:184px;height:57px}.top h1{flex-basis:100%;padding:0;border:0;font-size:20px;line-height:1.2}}
+@media(min-width:760px){
+.app{grid-template-columns:minmax(280px,340px) minmax(0,1fr);min-height:calc(100vh - 95px)}
+.pick{border-bottom:0;border-right:1px solid var(--line)}
+.stick{position:sticky;top:20px}
+dialog{margin:auto;border-radius:8px}}
+@media(min-width:1080px){
+.key{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.key div{grid-template-columns:minmax(0,1fr);gap:8px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}.duo .sec{border-bottom:0}.duo .sec:last-child{order:-1;border-right:1px solid var(--line)}}
+.home{display:block;color:#252f77}
+.back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #9aa0c4;border-radius:4px;color:#252f77;font-size:15px;font-weight:500;text-decoration:none}
+.back::before{content:"";width:8px;height:8px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg)}.back:hover{background:#eef0f8}
+@media(max-width:600px){.back{order:1;margin-left:auto}.top h1{order:2}.top p{order:3}}
+/* Startseite */
+.start{min-height:100vh;padding:28px max(16px,4vw) 32px;color:#fff;background:radial-gradient(120% 70% at 85% 0,#35429c 0,#1a225c 45%,#0c1130 100%)}
+.start>*{max-width:920px;margin-inline:auto}
+.start header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:22px}
+.startlogo{display:block;width:min(300px,74vw);height:auto}
+.start h1{font-size:24px;line-height:1.2;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{overflow:hidden;display:flex;flex-direction:column;padding:10px;border:1px solid #a9b8e88c;border-radius:22px;background:linear-gradient(160deg,#8fa3cf73,#52639a66 55%,#3a487d80);color:#fff;text-decoration:none}
+.big{grid-column:1/-1;transition:transform .18s,border-color .18s}
+.big:hover{transform:translateY(-3px);border-color:#fff}.big:active{transform:scale(.98)}
+.start :focus-visible{outline-color:#fff}
+.tile .art{display:block;overflow:visible;width:100%;height:clamp(190px,34vw,320px)}
+.free .art{height:clamp(92px,16vw,150px);color:#c3cdf0;opacity:.6}.free{background:#ffffff0f;border-color:#a9b8e859}
+.lab{display:block;margin-top:10px;padding:11px 14px;border:1.5px solid #c9d4f5a6;border-radius:14px;background:#1a22594d}
+.free .lab{border-color:#a9b8e859;flex:1}
+.lab b,.lab small{display:block}.lab b{font-size:clamp(20px,3vw,25px);line-height:1.2;font-weight:600}.lab small{font-size:16px;line-height:1.35;color:#dfe6fb}
+.free b{font-size:17px}.free small{font-size:14px}
+/* Logo-Animation beim Öffnen */
+.intro{position:fixed;inset:0;z-index:99;display:none;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#2a3588 0,#10163f 48%,#070a1e 100%);cursor:pointer}
+.play .intro{display:grid;animation:weg .45s 2.35s ease-in forwards}
+.intro svg{width:min(80vw,600px);overflow:visible;transform-origin:15% 50%;animation:zoom .75s 2.05s cubic-bezier(.7,0,.9,.4) forwards}
+.intro g{transform-box:view-box;transform-origin:15% 50%}
+.i1{animation:oben .55s .15s cubic-bezier(.2,.9,.3,1) both}.i2{animation:unten .55s .15s cubic-bezier(.2,.9,.3,1) both}
+.i3{animation:plopp .6s .5s cubic-bezier(.2,1.7,.4,1) both}.i4{animation:text .5s .95s ease-out both}
+.play .tile{animation:plopp .5s 2.4s cubic-bezier(.2,1.3,.4,1) both}.play .tile:nth-child(2){animation-delay:2.5s}.play .tile:nth-child(3){animation-delay:2.6s}
+.pop{animation:auf .32s cubic-bezier(.2,1,.3,1)}
+@keyframes oben{from{opacity:0;transform:translateY(-60px)}}
+@keyframes unten{from{opacity:0;transform:translateY(60px)}}
+@keyframes plopp{from{opacity:0;transform:scale(.3)}}
+@keyframes text{from{opacity:0;transform:translateX(-36px)}}
+@keyframes zoom{to{transform:scale(11)}}
+@keyframes weg{to{opacity:0;visibility:hidden}}
+@keyframes auf{from{opacity:0;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){.play .intro{animation-delay:.9s}.intro svg,.intro g,.play .tile,.pop{animation:none}.big{transition:none}}
+</style></head><body class="play">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ffa-oben" viewBox="36 36 340 104.5"><path d="M113.81,54.7l-.19-.06c-5.81-1.78-11.5-3.95-16.91-6.47-6.82-3.18-13.31-6.95-19.28-11.21l-.29-.21-.29.21c-5.97,4.26-12.46,8.04-19.28,11.21-5.4,2.52-11.09,4.69-16.91,6.47l-.19.06-.1.17c-1.4,2.41-2.62,4.88-3.62,7.33h1.1c.93-2.22,2.03-4.46,3.3-6.65,5.79-1.78,11.46-3.95,16.85-6.46,6.77-3.15,13.21-6.88,19.14-11.1,5.94,4.21,12.38,7.95,19.14,11.1,5.39,2.51,11.06,4.68,16.85,6.46,1.27,2.19,2.37,4.43,3.3,6.65h1.1c-1-2.44-2.22-4.92-3.62-7.33l-.1-.17Z"/></symbol>
+<symbol id="ffa-unten" viewBox="36 36 340 104.5"><path d="M77.14,138.32c-12.91-7.27-23.3-16.3-30.61-26.11h-1.25c7.46,10.22,18.2,19.62,31.61,27.13l.25.14.25-.14c13.41-7.51,24.15-16.91,31.61-27.13h-1.25c-7.31,9.81-17.7,18.84-30.61,26.11Z"/></symbol>
+<symbol id="ffa-zeichen" viewBox="36 36 340 104.5"><polygon points="66.44 70.1 66.44 66.2 44.13 66.2 44.13 102.2 48.88 102.2 48.88 86.3 63.99 86.3 63.99 82.39 48.88 82.39 48.88 70.1 66.44 70.1"/><path d="M78.53,68.82c.81-.82,1.95-1.24,3.44-1.24.43,0,.85.02,1.26.07.41.05.8.11,1.16.17l.25-3.71c-.49-.13-1.01-.23-1.56-.3-.54-.07-1.08-.1-1.61-.1-2.7,0-4.84.75-6.4,2.25-1.57,1.5-2.35,3.68-2.35,6.55v3.66h-4.23v3.51h4.23v22.5h4.6v-22.5h5.64v-3.51h-5.64v-3.66c0-1.65.4-2.89,1.21-3.71Z"/><path d="M96.41,65.95l-13.7,36.25h4.75l3.45-9.4h15.09l3.42,9.4h4.95l-13.7-36.25h-4.25ZM92.34,88.9l5.1-13.9c.2-.54.37-1.07.52-1.58.15-.51.28-1.04.4-1.58h.25c.12.54.25,1.07.4,1.58.15.51.32,1.04.52,1.58l5.05,13.9h-12.24Z"/></symbol>
+<symbol id="ffa-text" viewBox="36 36 340 104.5"><polygon points="134.92 73 143.17 73 143.17 70.87 134.92 70.87 134.92 64.15 144.51 64.15 144.51 62.01 132.32 62.01 132.32 81.69 134.92 81.69 134.92 73"/>
+<path d="M155.94,81.69h2.43v-.22c-.16-.4-.29-.85-.38-1.37-.09-.52-.14-1.07-.14-1.66v-6.49c0-1.62-.47-2.84-1.41-3.66-.94-.82-2.27-1.23-3.98-1.23s-3.07.42-4.07,1.26c-1,.84-1.51,1.83-1.51,2.95v.07h2.5v-.07c0-.58.23-1.1.7-1.55s1.24-.67,2.32-.67,1.84.27,2.28.8c.44.54.66,1.23.66,2.09v.97h-3.22c-1.77,0-3.22.4-4.36,1.2s-1.72,1.92-1.72,3.36.47,2.55,1.42,3.31c.95.77,2.09,1.15,3.45,1.15,1.17,0,2.13-.23,2.87-.68s1.28-.97,1.61-1.55c.03.36.09.72.2,1.08s.22.65.34.88ZM155.35,76.76c0,.77-.4,1.49-1.2,2.18-.8.68-1.7,1.03-2.69,1.03s-1.72-.23-2.19-.69c-.47-.46-.7-1.09-.7-1.91s.32-1.46.97-1.93c.65-.48,1.6-.72,2.86-.72h2.95v2.04Z"/>
+<path d="M173.28,77.14v-.07h-2.43v.07c0,.77-.27,1.44-.8,2.03-.53.59-1.38.88-2.55.88-1.37,0-2.38-.51-3.03-1.52s-.97-2.25-.97-3.72v-.43c0-1.47.32-2.71.97-3.72s1.66-1.52,3.03-1.52c1.17,0,2.02.29,2.55.88.53.59.8,1.26.8,2.03v.07h2.43v-.07c0-1.26-.49-2.4-1.47-3.42s-2.42-1.53-4.31-1.53c-2.04,0-3.65.68-4.82,2.04s-1.75,3.11-1.75,5.26v.43c0,2.14.58,3.9,1.75,5.26s2.77,2.04,4.82,2.04c1.89,0,3.33-.51,4.31-1.53s1.47-2.16,1.47-3.43Z"/>
+<path d="M183.19,67.2c-.92,0-1.77.18-2.54.55-.77.37-1.41.86-1.92,1.47v-8.3h-2.51v20.76h2.51v-10.05c.34-.68.82-1.24,1.43-1.68.61-.43,1.32-.65,2.12-.65.94,0,1.66.25,2.17.74.51.49.76,1.3.76,2.44v9.2h2.51v-9.17c0-1.91-.43-3.27-1.28-4.09s-1.94-1.22-3.26-1.22Z"/>
+<path d="M202.63,79.93c1.08-1.35,1.62-3.06,1.62-5.13v-.43c0-2.07-.54-3.78-1.62-5.13s-2.52-2.03-4.32-2.03c-.99,0-1.84.18-2.53.53-.7.36-1.25.83-1.67,1.41v-8.22h-2.51v20.76h2.27l.11-1.85h.08c.36.59.91,1.09,1.66,1.5.74.41,1.61.62,2.6.62,1.8,0,3.24-.68,4.32-2.03ZM201.68,74.8c0,1.44-.32,2.65-.95,3.63-.63.98-1.62,1.47-2.97,1.47-.9,0-1.67-.25-2.3-.74-.63-.5-1.09-1.06-1.36-1.69v-5.78c.28-.63.73-1.19,1.36-1.69s1.4-.74,2.3-.74c1.35,0,2.34.49,2.97,1.47.63.98.95,2.19.95,3.63v.43Z"/>
+<path d="M218.91,79.33l-1.62-1.28c-.41.54-.93,1.01-1.58,1.41-.65.4-1.42.59-2.32.59-1.46,0-2.54-.51-3.23-1.52-.64-.93-.97-2.06-1.02-3.37h9.88v-1.03c0-2.16-.52-3.88-1.57-5.15-1.04-1.27-2.54-1.91-4.47-1.91s-3.49.68-4.67,2.04c-1.18,1.36-1.76,3.11-1.76,5.26v.43c0,2.14.59,3.9,1.76,5.26,1.18,1.36,2.87,2.04,5.07,2.04,1.35,0,2.5-.29,3.44-.88.94-.59,1.64-1.22,2.09-1.89ZM213.09,69.12c1.1,0,1.94.36,2.53,1.08.58.72.88,1.59.88,2.62v.32h-7.29c.14-.95.43-1.79.9-2.51.66-1.01,1.65-1.52,2.99-1.52Z"/>
+<path d="M229.16,67.26c-.09-.04-.24-.08-.46-.12-.22-.04-.42-.07-.62-.07-.81,0-1.51.22-2.09.67-.59.45-1.06.97-1.42,1.56h-.08l-.11-1.82h-2.27v14.22h2.51v-10c.27-.63.69-1.16,1.26-1.58.57-.42,1.26-.64,2.07-.64.23,0,.45,0,.65.03.2.02.39.04.57.08v-2.32Z"/>
+<path d="M242.05,78.45v-6.49c0-1.62-.47-2.84-1.41-3.66-.94-.82-2.27-1.23-3.98-1.23s-3.07.42-4.07,1.26c-1,.84-1.51,1.83-1.51,2.95v.07h2.5v-.07c0-.58.23-1.1.7-1.55s1.24-.67,2.32-.67,1.84.27,2.28.8c.44.54.66,1.23.66,2.09v.97h-3.22c-1.77,0-3.22.4-4.36,1.2-1.14.8-1.72,1.92-1.72,3.36s.47,2.55,1.42,3.31c.95.77,2.09,1.15,3.45,1.15,1.17,0,2.13-.23,2.87-.68s1.28-.97,1.62-1.55c.03.36.09.72.2,1.08s.22.65.34.88h2.43v-.22c-.16-.4-.29-.85-.38-1.37-.09-.52-.14-1.07-.14-1.66ZM239.54,76.76c0,.77-.4,1.49-1.2,2.18s-1.7,1.03-2.69,1.03-1.72-.23-2.19-.69c-.47-.46-.7-1.09-.7-1.91s.32-1.46.97-1.93c.65-.48,1.6-.72,2.86-.72h2.95v2.04Z"/>
+<path d="M246.51,78.18c0,1.35.31,2.34.92,2.97.62.63,1.44.95,2.48.95.45,0,.86-.04,1.24-.12.38-.08.68-.18.92-.28v-2.05c-.25.09-.5.16-.74.22-.24.05-.49.08-.74.08-.54,0-.94-.13-1.19-.41-.25-.27-.38-.72-.38-1.35v-8.78h3.05v-1.92h-3.05v-3.51h-2.51v3.51h-2.54v1.92h2.54v8.78Z"/>
+<path d="M261.78,81.4c.74-.37,1.37-.89,1.89-1.53h.08l.11,1.82h2.27v-14.22h-2.51v10.05c-.34.68-.82,1.24-1.43,1.68-.61.43-1.32.65-2.12.65-.94,0-1.66-.25-2.17-.74s-.76-1.3-.76-2.44v-9.2h-2.51v9.18c0,1.91.43,3.27,1.28,4.09.85.82,1.99,1.22,3.43,1.22.9,0,1.72-.19,2.47-.56Z"/>
+<path d="M279.13,72.49v9.2h2.51v-9.17c0-1.91-.43-3.27-1.28-4.09-.85-.82-1.99-1.22-3.42-1.22-.9,0-1.72.19-2.47.56s-1.37.88-1.88,1.53h-.08l-.11-1.82h-2.27v14.22h2.51v-10.05c.34-.68.82-1.24,1.43-1.68.61-.43,1.32-.65,2.12-.65.94,0,1.66.25,2.17.74.51.49.76,1.3.76,2.44Z"/>
+<path d="M297.32,81.42v-13.95h-2.27l-.11,1.85h-.08c-.36-.58-.91-1.08-1.66-1.5-.74-.41-1.61-.62-2.6-.62-1.8,0-3.24.67-4.32,2.03s-1.62,3.06-1.62,5.13v.43c0,2.07.54,3.78,1.62,5.13s2.52,2.03,4.32,2.03c.99,0,1.83-.18,2.53-.53s1.25-.83,1.67-1.41v1.41c0,1.26-.35,2.24-1.05,2.93-.7.69-1.66,1.04-2.88,1.04-.9,0-1.71-.18-2.43-.53-.72-.36-1.28-.76-1.68-1.22l-1.58,1.89c.68.59,1.52,1.08,2.51,1.47.99.39,2.07.58,3.24.58,1.89,0,3.43-.53,4.61-1.59,1.18-1.06,1.77-2.58,1.77-4.57ZM294.8,77.47c-.28.63-.73,1.19-1.36,1.69-.63.5-1.4.74-2.3.74-1.35,0-2.34-.49-2.97-1.47-.63-.98-.95-2.19-.95-3.63v-.43c0-1.44.32-2.65.95-3.63.63-.98,1.62-1.47,2.97-1.47.9,0,1.67.25,2.3.74.63.5,1.08,1.06,1.36,1.69v5.78Z"/>
+<path d="M137.46,93.87c-1.48,0-2.64.41-3.5,1.23-.86.82-1.28,2.01-1.28,3.58v2h-2.31v1.92h2.31v12.3h2.51v-12.3h3.08v-1.92h-3.08v-2c0-.9.22-1.58.66-2.03.44-.45,1.07-.68,1.88-.68.23,0,.46.01.69.04.23.03.44.06.63.09l.14-2.03c-.27-.07-.55-.13-.85-.16-.3-.04-.59-.05-.88-.05Z"/>
+<path d="M148.73,98.41c.48,0,.84-.14,1.1-.41.26-.28.39-.61.39-.99s-.13-.75-.39-1.03-.62-.42-1.1-.42-.85.14-1.1.42c-.25.28-.37.62-.37,1.03s.12.72.37.99c.25.27.61.41,1.1.41Z"/>
+<path d="M149,110.74c-.34.68-.82,1.24-1.43,1.68-.61.43-1.32.65-2.12.65-.94,0-1.66-.25-2.17-.74-.51-.49-.76-1.3-.76-2.44v-9.2h-2.51v9.18c0,1.91.43,3.27,1.28,4.09.85.82,1.99,1.22,3.43,1.22.9,0,1.72-.19,2.47-.56.74-.37,1.37-.89,1.89-1.53h.08l.11,1.82h2.27v-14.22h-2.51v10.05Z"/>
+<path d="M141.81,95.98c-.25.28-.38.62-.38,1.03s.13.72.38.99c.25.27.62.41,1.09.41s.86-.14,1.11-.41c.25-.28.38-.61.38-.99s-.13-.75-.38-1.03c-.25-.28-.62-.42-1.11-.42s-.84.14-1.09.42Z"/>
+<path d="M161.48,100.28c-.81,0-1.51.22-2.09.67-.59.45-1.06.97-1.42,1.56h-.08l-.11-1.82h-2.27v14.22h2.51v-10c.27-.63.69-1.16,1.26-1.58.57-.42,1.26-.64,2.07-.64.23,0,.45,0,.65.03.2.02.39.04.57.08v-2.32c-.09-.04-.24-.08-.46-.12-.22-.04-.42-.07-.62-.07Z"/>
+<path d="M177.21,95.09l-7.49,19.81h2.59l1.89-5.13h8.25l1.87,5.13h2.7l-7.49-19.81h-2.32ZM174.99,107.63l2.79-7.59c.11-.3.2-.58.28-.86s.15-.57.22-.87h.14c.06.3.13.59.22.87s.18.57.28.86l2.76,7.59h-6.69Z"/>
+<path d="M195,100.28c-.81,0-1.51.22-2.09.67-.59.45-1.06.97-1.42,1.56h-.08l-.11-1.82h-2.27v14.22h2.51v-10c.27-.63.69-1.16,1.26-1.58.57-.42,1.26-.64,2.07-.64.23,0,.45,0,.65.03.2.02.39.04.57.08v-2.32c-.09-.04-.24-.08-.46-.12-.22-.04-.42-.07-.62-.07Z"/>
+<path d="M205.2,100.41c-.99,0-1.84.18-2.53.53-.7.36-1.25.83-1.67,1.41v-8.22h-2.51v20.76h2.27l.11-1.85h.08c.36.59.91,1.09,1.66,1.5.74.41,1.61.62,2.6.62,1.8,0,3.24-.68,4.32-2.03,1.08-1.35,1.62-3.06,1.62-5.13v-.43c0-2.07-.54-3.78-1.62-5.13-1.08-1.35-2.52-2.03-4.32-2.03ZM208.58,108.01c0,1.44-.32,2.65-.95,3.63-.63.98-1.62,1.47-2.97,1.47-.9,0-1.67-.25-2.3-.74-.63-.5-1.09-1.06-1.36-1.69v-5.78c.28-.63.73-1.19,1.36-1.69s1.4-.74,2.3-.74c1.35,0,2.34.49,2.97,1.47.63.98.95,2.19.95,3.63v.43Z"/>
+<path d="M219.87,100.28c-1.94,0-3.49.68-4.67,2.04s-1.76,3.11-1.76,5.26v.43c0,2.14.59,3.9,1.76,5.26s2.87,2.04,5.07,2.04c1.35,0,2.5-.29,3.44-.88.94-.59,1.64-1.22,2.09-1.89l-1.62-1.28c-.41.54-.93,1.01-1.58,1.41s-1.42.59-2.32.59c-1.46,0-2.54-.51-3.23-1.52-.64-.93-.97-2.06-1.02-3.37h9.88v-1.03c0-2.16-.52-3.88-1.57-5.15-1.04-1.27-2.54-1.91-4.47-1.91ZM223.39,106.36h-7.29c.14-.95.43-1.79.9-2.51.66-1.01,1.65-1.52,2.99-1.52,1.1,0,1.94.36,2.53,1.08.59.72.88,1.59.88,2.62v.32Z"/>
+<rect x="229.12" y="100.68" width="2.51" height="14.22"/>
+<path d="M230.37,94.89c-.5,0-.89.14-1.16.43-.27.29-.41.64-.41,1.07s.14.78.41,1.07c.27.29.66.43,1.16.43s.89-.14,1.16-.43c.27-.29.41-.64.41-1.07s-.14-.78-.41-1.07c-.27-.29-.66-.43-1.16-.43Z"/>
+<path d="M238.8,97.17h-2.51v3.51h-2.54v1.92h2.54v8.78c0,1.35.31,2.34.93,2.97.62.63,1.44.95,2.48.95.45,0,.87-.04,1.24-.12.38-.08.68-.18.92-.28v-2.05c-.25.09-.5.16-.74.22-.24.05-.49.08-.74.08-.54,0-.94-.13-1.19-.41s-.38-.72-.38-1.35v-8.78h3.05v-1.92h-3.05v-3.51Z"/>
+<path d="M250.3,106.52c-1.53-.36-2.56-.7-3.08-1.01s-.78-.74-.78-1.28.23-.99.68-1.35c.46-.36,1.18-.54,2.17-.54s1.72.19,2.2.58c.47.39.71.92.71,1.59v.12h2.5v-.07c0-1.32-.5-2.36-1.49-3.13-.99-.77-2.3-1.16-3.92-1.16s-2.92.39-3.88,1.16c-.97.78-1.45,1.75-1.45,2.92s.45,2.08,1.35,2.74c.9.65,2.12,1.16,3.65,1.52,1.53.36,2.53.71,2.99,1.05.46.34.69.82.69,1.45s-.29,1.14-.86,1.54-1.35.59-2.34.59-1.79-.21-2.39-.62c-.6-.41-.91-1.03-.91-1.85v-.07h-2.51v.07c0,1.37.5,2.47,1.49,3.29.99.82,2.43,1.24,4.32,1.24s3.31-.41,4.26-1.22c.95-.81,1.42-1.85,1.42-3.11s-.42-2.23-1.25-2.91-2.02-1.19-3.55-1.55Z"/>
+<path d="M263.95,106.52c-1.53-.36-2.56-.7-3.08-1.01s-.78-.74-.78-1.28.23-.99.68-1.35,1.18-.54,2.17-.54,1.72.19,2.2.58c.47.39.71.92.71,1.59v.12h2.5v-.07c0-1.32-.5-2.36-1.49-3.13-.99-.77-2.3-1.16-3.92-1.16s-2.92.39-3.88,1.16c-.97.78-1.45,1.75-1.45,2.92s.45,2.08,1.35,2.74c.9.65,2.12,1.16,3.65,1.52s2.53.71,2.99,1.05c.46.34.69.82.69,1.45s-.29,1.14-.86,1.54-1.35.59-2.34.59-1.79-.21-2.39-.62c-.6-.41-.91-1.03-.91-1.85v-.07h-2.51v.07c0,1.37.5,2.47,1.49,3.29s2.43,1.24,4.32,1.24,3.31-.41,4.26-1.22c.95-.81,1.42-1.85,1.42-3.11s-.42-2.23-1.25-2.91c-.83-.68-2.02-1.19-3.55-1.55Z"/>
+<path d="M273.21,94.89c-.5,0-.89.14-1.16.43s-.41.64-.41,1.07.13.78.41,1.07c.27.29.66.43,1.16.43s.89-.14,1.16-.43c.27-.29.41-.64.41-1.07s-.13-.78-.41-1.07-.66-.43-1.16-.43Z"/>
+<rect x="271.95" y="100.68" width="2.51" height="14.22"/>
+<path d="M284.3,100.28c-2.04,0-3.65.68-4.82,2.04-1.17,1.36-1.75,3.11-1.75,5.26v.43c0,2.14.58,3.9,1.75,5.26,1.17,1.36,2.77,2.04,4.82,2.04,1.89,0,3.33-.51,4.31-1.53.98-1.02,1.47-2.16,1.47-3.43v-.07h-2.43v.07c0,.77-.27,1.44-.8,2.03-.53.59-1.38.88-2.55.88-1.37,0-2.38-.51-3.03-1.52s-.97-2.25-.97-3.72v-.43c0-1.47.33-2.71.97-3.72s1.66-1.52,3.03-1.52c1.17,0,2.02.29,2.55.88.53.59.8,1.26.8,2.03v.07h2.43v-.07c0-1.26-.49-2.4-1.47-3.42-.98-1.02-2.42-1.53-4.31-1.53Z"/>
+<path d="M299.99,100.41c-.92,0-1.77.18-2.54.55-.78.37-1.42.86-1.92,1.47v-8.3h-2.51v20.76h2.51v-10.05c.34-.68.82-1.24,1.43-1.68.61-.43,1.32-.65,2.12-.65.94,0,1.66.25,2.17.74.51.49.76,1.3.76,2.44v9.2h2.51v-9.17c0-1.91-.43-3.27-1.28-4.09-.85-.82-1.94-1.22-3.26-1.22Z"/>
+<path d="M313.98,100.28c-1.94,0-3.49.68-4.67,2.04-1.18,1.36-1.76,3.11-1.76,5.26v.43c0,2.14.59,3.9,1.76,5.26,1.17,1.36,2.87,2.04,5.07,2.04,1.35,0,2.5-.29,3.44-.88.94-.59,1.64-1.22,2.09-1.89l-1.62-1.28c-.41.54-.93,1.01-1.58,1.41-.65.4-1.42.59-2.32.59-1.46,0-2.54-.51-3.23-1.52-.64-.93-.97-2.06-1.02-3.37h9.88v-1.03c0-2.16-.52-3.88-1.57-5.15-1.04-1.27-2.54-1.91-4.47-1.91ZM317.49,106.36h-7.29c.14-.95.43-1.79.89-2.51.66-1.01,1.65-1.52,2.99-1.52,1.1,0,1.94.36,2.53,1.08.58.72.88,1.59.88,2.62v.32Z"/>
+<path d="M329.07,100.28c-.81,0-1.51.22-2.09.67-.58.45-1.06.97-1.42,1.56h-.08l-.11-1.82h-2.27v14.22h2.51v-10c.27-.63.69-1.16,1.26-1.58.57-.42,1.26-.64,2.07-.64.23,0,.45,0,.65.03.2.02.39.04.57.08v-2.32c-.09-.04-.24-.08-.46-.12-.22-.04-.42-.07-.62-.07Z"/>
+<path d="M339.53,100.41c-.92,0-1.77.18-2.54.55-.78.37-1.42.86-1.92,1.47v-8.3h-2.51v20.76h2.51v-10.05c.34-.68.82-1.24,1.43-1.68.61-.43,1.32-.65,2.12-.65.94,0,1.66.25,2.17.74.51.49.76,1.3.76,2.44v9.2h2.51v-9.17c0-1.91-.43-3.27-1.28-4.09-.85-.82-1.94-1.22-3.26-1.22Z"/>
+<path d="M353.51,100.28c-1.94,0-3.49.68-4.67,2.04-1.18,1.36-1.76,3.11-1.76,5.26v.43c0,2.14.59,3.9,1.76,5.26,1.17,1.36,2.87,2.04,5.07,2.04,1.35,0,2.5-.29,3.44-.88.94-.59,1.64-1.22,2.09-1.89l-1.62-1.28c-.41.54-.93,1.01-1.58,1.41-.65.4-1.42.59-2.32.59-1.46,0-2.54-.51-3.23-1.52-.64-.93-.97-2.06-1.02-3.37h9.88v-1.03c0-2.16-.52-3.88-1.57-5.15-1.04-1.27-2.54-1.91-4.47-1.91ZM357.03,106.36h-7.29c.14-.95.43-1.79.89-2.51.66-1.01,1.65-1.52,2.99-1.52,1.1,0,1.94.36,2.53,1.08.58.72.88,1.59.88,2.62v.32Z"/>
+<path d="M364.01,94.89c-.5,0-.89.14-1.16.43-.27.29-.41.64-.41,1.07s.14.78.41,1.07c.27.29.66.43,1.16.43s.89-.14,1.16-.43c.27-.29.41-.64.41-1.07s-.14-.78-.41-1.07c-.27-.29-.66-.43-1.16-.43Z"/>
+<rect x="362.76" y="100.68" width="2.51" height="14.22"/>
+<path d="M375.5,102.6v-1.92h-3.05v-3.51h-2.51v3.51h-2.54v1.92h2.54v8.78c0,1.35.31,2.34.93,2.97.62.63,1.44.95,2.48.95.45,0,.87-.04,1.24-.12.38-.08.68-.18.92-.28v-2.05c-.25.09-.5.16-.74.22-.24.05-.49.08-.74.08-.54,0-.94-.13-1.19-.41s-.38-.72-.38-1.35v-8.78h3.05Z"/></symbol>
+</defs></svg>
+<div class="intro" id="intro" aria-hidden="true"><svg viewBox="0 0 340 104.5" fill="#fff"><g class="i1"><use href="#ffa-oben"/></g><g class="i2"><use href="#ffa-unten"/></g><g class="i3"><use href="#ffa-zeichen"/></g><g class="i4"><use href="#ffa-text"/></g></svg></div>
+<div class="start" id="view-start">
+<header><svg class="startlogo" viewBox="0 0 340 104.5" fill="currentColor" role="img" aria-label="FfA Fachberatung für Arbeitssicherheit"><use href="#ffa-oben"/><use href="#ffa-unten"/><use href="#ffa-zeichen"/><use href="#ffa-text"/></svg><h1>Anwendungen</h1></header>
+<nav class="tiles" aria-label="Anwendungen">
+<a class="tile big" id="tile-check" href="#zusammenlagerung"><svg class="art" viewBox="30 18 500 262" aria-hidden="true"><defs><linearGradient id="rund"><stop offset="0" stop-color="#d3dce6"/><stop offset=".28" stop-color="#fff"/><stop offset=".62" stop-color="#cfd8e3"/><stop offset="1" stop-color="#8191a7"/></linearGradient></defs><ellipse cx="168" cy="238" rx="128" ry="46" fill="#0a1230" opacity=".38"/><polygon points="150,268 46,216 46,196 150,248" fill="#dbe2ea"/><polygon points="150,268 254,216 254,196 150,248" fill="#8694a8"/><polygon points="150,248 254,196 150,144 46,196" fill="#b9c5d4"/><polygon points="150,248 56,201 56,200 150,247" fill="#7e8da3"/><polygon points="150,248 244,201 244,200 150,247" fill="#7e8da3"/><polygon points="150,247 244,200 150,153 56,200" fill="#7e8da3"/><path d="M120.0 92V176a30.0 13.8 0 0 0 60 0V92z" fill="url(#rund)"/><path d="M120.0 148.28a30.0 13.8 0 0 0 60 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M120.0 146.28a30.0 13.8 0 0 0 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><path d="M120.0 118.88a30.0 13.8 0 0 0 60 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M120.0 116.88a30.0 13.8 0 0 0 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><ellipse cx="150" cy="92" rx="30.0" ry="13.8" fill="#dfe6ee"/><ellipse cx="150" cy="92" rx="25.0" ry="10.8" fill="#f7fafc"/><ellipse cx="162.0" cy="93" rx="6" ry="3" fill="#a9b6c6"/><path d="M78.0 113V197a30.0 13.8 0 0 0 60 0V113z" fill="url(#rund)"/><path d="M78.0 169.28a30.0 13.8 0 0 0 60 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M78.0 167.28a30.0 13.8 0 0 0 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><path d="M78.0 139.88a30.0 13.8 0 0 0 60 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M78.0 137.88a30.0 13.8 0 0 0 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><ellipse cx="108" cy="113" rx="30.0" ry="13.8" fill="#dfe6ee"/><ellipse cx="108" cy="113" rx="25.0" ry="10.8" fill="#f7fafc"/><ellipse cx="120.0" cy="114" rx="6" ry="3" fill="#a9b6c6"/><path d="M162.0 113V197a30.0 13.8 0 0 0 60 0V113z" fill="url(#rund)"/><path d="M162.0 169.28a30.0 13.8 0 0 0 60 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M162.0 167.28a30.0 13.8 0 0 0 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><path d="M162.0 139.88a30.0 13.8 0 0 0 60 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M162.0 137.88a30.0 13.8 0 0 0 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><ellipse cx="192" cy="113" rx="30.0" ry="13.8" fill="#dfe6ee"/><ellipse cx="192" cy="113" rx="25.0" ry="10.8" fill="#f7fafc"/><ellipse cx="204.0" cy="114" rx="6" ry="3" fill="#a9b6c6"/><path d="M120.0 136V220a30.0 13.8 0 0 0 60 0V136z" fill="url(#rund)"/><path d="M120.0 192.28a30.0 13.8 0 0 0 60 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M120.0 190.28a30.0 13.8 0 0 0 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><path d="M120.0 162.88a30.0 13.8 0 0 0 60 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M120.0 160.88a30.0 13.8 0 0 0 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><ellipse cx="150" cy="136" rx="30.0" ry="13.8" fill="#dfe6ee"/><ellipse cx="150" cy="136" rx="25.0" ry="10.8" fill="#f7fafc"/><ellipse cx="162.0" cy="137" rx="6" ry="3" fill="#a9b6c6"/><polygon points="150,178.0 165.0,193.0 150,208.0 135.0,193.0" fill="#fff" stroke="#e02418" stroke-width="2.55"/><path d="M150 184.75c1.5 5.25 6.3 6.0 5.3999999999999995 11.25c0 3.75-2.6999999999999997 5.25-5.3999999999999995 5.25s-5.3999999999999995-1.5-5.3999999999999995-5.25c0-3.0 1.7999999999999998-3.75 2.4-6.3c1.5 0.75 1.5 1.5 1.7999999999999998 2.6999999999999997c1.5-2.25 1.7999999999999998-4.5 1.2-7.65z" fill="#14181c"/><ellipse cx="428" cy="238" rx="128" ry="46" fill="#0a1230" opacity=".38"/><polygon points="410,268 306,216 306,196 410,248" fill="#dbe2ea"/><polygon points="410,268 514,216 514,196 410,248" fill="#8694a8"/><polygon points="410,248 514,196 410,144 306,196" fill="#b9c5d4"/><polygon points="410,248 316,201 316,200 410,247" fill="#7e8da3"/><polygon points="410,248 504,201 504,200 410,247" fill="#7e8da3"/><polygon points="410,247 504,200 410,153 316,200" fill="#7e8da3"/><rect x="385" y="36" width="14" height="24" rx="4" fill="url(#rund)"/><path d="M376.0 80c0-20 8.0-26 16.0 -26s16.0 6 16.0 26V180a16.0 7.36 0 0 1-32 0z" fill="url(#rund)"/><path d="M376.0 82a16.0 7.36 0 0 0 32 0" fill="none" stroke="#8b99ab" stroke-width="2"/><rect x="423" y="36" width="14" height="24" rx="4" fill="url(#rund)"/><path d="M414.0 80c0-20 8.0-26 16.0 -26s16.0 6 16.0 26V180a16.0 7.36 0 0 1-32 0z" fill="url(#rund)"/><path d="M414.0 82a16.0 7.36 0 0 0 32 0" fill="none" stroke="#8b99ab" stroke-width="2"/><path d="M338.0 122V202a28.0 12.88 0 0 0 56 0V122z" fill="url(#rund)"/><path d="M338.0 175.6a28.0 12.88 0 0 0 56 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M338.0 173.6a28.0 12.88 0 0 0 56 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><path d="M338.0 147.6a28.0 12.88 0 0 0 56 0" fill="none" stroke="#8b99ab" stroke-width="2.5"/><path d="M338.0 145.6a28.0 12.88 0 0 0 56 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><ellipse cx="366" cy="122" rx="28.0" ry="12.88" fill="#dfe6ee"/><ellipse cx="366" cy="122" rx="23.0" ry="9.88" fill="#f7fafc"/><ellipse cx="377.2" cy="123" rx="6" ry="3" fill="#a9b6c6"/><polygon points="366,162.12800000000001 380.0,176.12800000000001 366,190.12800000000001 352.0,176.12800000000001" fill="#fff" stroke="#e02418" stroke-width="2.38"/><path d="M364.46 169.12800000000001h3.08l-0.7000000000000001 8.4h-1.68z" fill="#14181c"/><circle cx="366" cy="180.608" r="1.68" fill="#14181c"/><polygon points="438,238 392,215 392,153 438,176" fill="#e3e9f0"/><polygon points="438,238 472,221 472,159 438,176" fill="#a3b0c1"/><polygon points="438,176 472,159 426,136 392,153" fill="#f7fafc"/><path d="M408 154v-13l28 7v13" fill="none" stroke="#c6d0dc" stroke-width="7" stroke-linejoin="round"/><ellipse cx="452" cy="154" rx="9" ry="5" fill="#8b99ab"/><rect x="443" y="144" width="18" height="10" fill="#c6d0dc"/><ellipse cx="452" cy="144" rx="9" ry="5" fill="#eef2f6"/><path d="M232 128h96" stroke="#1fc873" stroke-width="9"/><circle cx="280" cy="128" r="29" fill="#1fc873"/><path d="M280 114v28M266 128h28" stroke="#0e1720" stroke-width="6"/></svg><span class="lab"><b>Zusammenlagerungscheck</b><small>TRGS 510</small></span></a>
+<div class="tile free"><svg class="art" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"><path d="M100 104 52 80V38l48 24zM100 104l48-24V38l-48 24zM52 38l48-24 48 24"/></g></svg><span class="lab"><b>Noch frei</b><small>Weitere Anwendung folgt</small></span></div>
+<div class="tile free"><svg class="art" viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"><path d="M100 104 52 80V38l48 24zM100 104l48-24V38l-48 24zM52 38l48-24 48 24"/></g></svg><span class="lab"><b>Noch frei</b><small>Weitere Anwendung folgt</small></span></div>
+</nav></div>
+<div id="view-check" hidden>
+<header class="top"><a class="home" href="#uebersicht" aria-label="FfA Fachberatung für Arbeitssicherheit, zur Übersicht"><svg class="logo" viewBox="0 0 340 104.5" fill="currentColor" aria-hidden="true"><use href="#ffa-oben"/><use href="#ffa-unten"/><use href="#ffa-zeichen"/><use href="#ffa-text"/></svg></a><h1>Zusammenlagerungscheck</h1><p>TRGS 510, Tabelle 12</p><a class="back" href="#uebersicht">Übersicht</a></header>
+<div class="app">
+<section class="pick"><div class="stick">
+<h2>Lagerklassen auswählen</h2>
+<div id="slots"></div>
+<button class="add" id="add">+ Weitere Lagerklassen</button>
+<button class="go" id="go" disabled>Auf Zusammenlagerung prüfen</button>
+<button class="reset" id="reset" hidden>Neue Prüfung</button>
+</div></section>
+<main>
+<div class="out" id="out" tabindex="-1" hidden></div>
+<section class="sec" id="start"><h2>Bedeutung der Ergebnisse</h2><div class="key">
+<div><span class="sym g">+</span><p><b>Zusammenlagerung erlaubt</b><br>Die Lagerklassen dürfen grundsätzlich in einen Lagerabschnitt.</p></div>
+<div><span class="sym y">Nr.</span><p><b>Eingeschränkt erlaubt</b><br>Die Bedingungen zur Nummer aus Tabelle 12 werden angezeigt.</p></div>
+<div><span class="sym r">−</span><p><b>Separatlagerung erforderlich</b><br>Unterschiedliche Lagerabschnitte, mindestens 90 Minuten Feuerwiderstand.</p></div>
+</div></section>
+<section class="sec"><details id="tab"><summary>Tabelle 12 komplett ansehen</summary><p class="cross" id="cross" hidden></p><div class="scroll" id="matrix" tabindex="0" role="region" aria-label="Zusammenlagerungstabelle"></div>
+<dl class="legend"><dt class="r">−</dt><dd>Separatlagerung erforderlich</dd><dt class="y">Nr.</dt><dd>Zusammenlagerung eingeschränkt erlaubt, siehe Bedingungen zur Nummer</dd><dt class="g">+</dt><dd>Zusammenlagerung erlaubt</dd><dt class="star">*</dt><dd>Zuordnung der Lagerklassen 10, 11, 12 und 13 ist optional</dd></dl></details>
+<p class="src">Grundlage: TRGS 510, Ausgabe Dezember 2020, Fassung 16.02.2021, Abschnitt 13. Die Anwendung bildet Tabelle 12 ab und ersetzt keine Gefährdungsbeurteilung.</p></section>
+</main></div>
+</div>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h2 id="dt">Lagerklasse wählen</h2><button id="close">Schließen</button></div>
+<input id="q" type="search" autocomplete="off" placeholder="z. B. 8A, ätzend oder H314" aria-label="Lagerklasse suchen"><div class="tools" id="tools"><button id="all">Alle 1 bis 13 auswählen</button><button id="none">Auswahl leeren</button></div></div><div class="list" id="list"></div></dialog>
+<script>{
+// Kurzbeschreibung und Kriterien nach dem Fließschema in Anhang 2 (A.2.2)
+const LGK=[
+['1','Explosiv','H200 bis H205'],
+['2A','Gase','H280, H281, ADR Klasse 2'],
+['2B','Aerosolpackungen und Feuerzeuge','H222, H223, H229, UN 1950, UN 1057'],
+['3','Entzündbar flüssig','H224, H225, H226; flüssig mit H206, H207, H208'],
+['4.1A','Sonstig explosionsgefährlich','H240, H241'],
+['4.1B','Entzündbar fest','H228; fest mit H206, H207, H208'],
+['4.2','Pyrophor oder selbsterhitzungsfähig','H250, H251, H252'],
+['4.3','Bildet mit Wasser entzündbare Gase','H260, H261'],
+['5.1A','Stark oxidierend','H271'],
+['5.1B','Oxidierend','H272'],
+['5.1C','Ammoniumnitrat und Zubereitungen','TRGS 511 Gruppen A bis C, UN 1942, UN 2067, UN 2071, UN 3375'],
+['5.2','Organisches Peroxid oder selbstzersetzlich','H242'],
+['6.1A','Stark akut toxisch, brennbar','H300, H310, H330'],
+['6.1B','Stark akut toxisch, nicht brennbar','H300, H310, H330'],
+['6.1C','Akut toxisch oder chronisch gesundheitsgefährdend, brennbar','H301, H311, H331, H340, H350, H360, H370, H372'],
+['6.1D','Akut toxisch oder chronisch gesundheitsgefährdend, nicht brennbar','H301, H311, H331, H340, H350, H360, H370, H372'],
+['6.2','Ansteckungsgefährlich','ADR Gefahrzettel 6.2'],
+['7','Radioaktiv','ADR Gefahrzettel 7'],
+['8A','Ätzend, brennbar','H314'],
+['8B','Ätzend, nicht brennbar','H314'],
+['10-13','Sonstige Stoffe, nicht weiter unterteilt','Keine der Klassen 1 bis 8'],
+['10','Brennbare Flüssigkeit','Keine der Klassen 1 bis 8, Zuordnung optional'],
+['11','Brennbarer Feststoff','Keine der Klassen 1 bis 8, Zuordnung optional'],
+['12','Nicht brennbare Flüssigkeit','Keine der Klassen 1 bis 8, Zuordnung optional'],
+['13','Nicht brennbarer Feststoff','Keine der Klassen 1 bis 8, Zuordnung optional']];
+// Tabelle 12, Spalten in der Reihenfolge von LGK
+const T12={
+'1':'1 - - - - - - - - - - - - - - - - - - - - - - - -',
+'2A':'- 3 2 - - - - - - - 1 - - - - - - - 2 + 2 - 2 + +',
+'2B':'- 2 + + - - - - - - 1 - + + + + - - + + + + + + +',
+'3':'- - + + - - - - - 4 - - + - + 6 - - + + 5 + 5 + +',
+'4.1A':'- - - - 1 1 - - - - - 1 - - - - - - 1 1 1 1 1 1 1',
+'4.1B':'- - - - 1 + 6 6 - 4 - 1 8 - + 6 - - + + + + + + +',
+'4.2':'- - - - - 6 + 6 - - - - - - 6 6 - - 6 6 6 6 6 + +',
+'4.3':'- - - - - 6 6 + - - - - - - 6 6 - - 6 6 6 6 6 6 +',
+'5.1A':'- - - - - - - - + + - - - - - - - - - - - - - + +',
+'5.1B':'- - - 4 - 4 - - + + 1 - 4 4 6 6 - - 7 + 7 7 7 + +',
+'5.1C':'- 1 1 - - - - - - 1 1 - - - - - - - 1 1 1 1 1 1 1',
+'5.2':'- - - - 1 1 - - - - - + - - - - - - - - 1 1 1 + +',
+'6.1A':'- - + + - 8 - - - 4 - - + + + + - - + + 5 + 5 + +',
+'6.1B':'- - + - - - - - - 4 - - + + + + - - + + 5 + 5 + +',
+'6.1C':'- - + + - + 6 6 - 6 - - + + + + - - + + + + + + +',
+'6.1D':'- - + 6 - 6 6 6 - 6 - - + + + + - - + + + + + + +',
+'6.2':'- - - - - - - - - - - - - - - - + - - - - - - - -',
+'7':'- - - - - - - - - - - - - - - - - 1 - - - - - - -',
+'8A':'- 2 + + 1 + 6 6 - 7 1 - + + + + - - + + + + + + +',
+'8B':'- + + + 1 + 6 6 - + 1 - + + + + - - + + + + + + +',
+'10-13':'- 2 + 5 1 + 6 6 - 7 1 1 5 5 + + - - + + + + + + +',
+'10':'- - + + 1 + 6 6 - 7 1 1 + + + + - - + + + + + + +',
+'11':'- 2 + 5 1 + 6 6 - 7 1 1 5 5 + + - - + + + + + + +',
+'12':'- + + + 1 + + 6 + + 1 + + + + + - - + + + + + + +',
+'13':'- + + + 1 + + + + + 1 + + + + + - - + + + + + + +'
+};
+const K=LGK.map(l=>l[0]),info=k=>LGK[K.indexOf(k)],cell=(a,b)=>T12[a].split(' ')[K.indexOf(b)];
+const kind=v=>v==='+'?'g':v==='-'?'r':'y',sign=v=>v==='-'?'−':v;
+const $=i=>document.getElementById(i),plate=k=>`<span class="plate">${k.replace('-','–')}</span>`,name=k=>'LGK '+k.replace('-','–');
+const rows=a=>'<dl>'+a.map(([m,t])=>`<dt>${m}</dt><dd>${t}</dd>`).join('')+'</dl>';
+const T13=rows([['bis 1 t','Keine Einschränkungen'],['bis 20 t','In Gebäuden: automatische Feuerlöschanlage <b>oder</b> automatische Brandmeldeanlage in Verbindung mit einer nicht automatischen Feuerlöschanlage und eine anerkannte Werkfeuerwehr']])+'<p class="src">Gesamtmenge nach Tabelle 13. Für mehr als 20 t nennt die Tabelle keine Bedingung.</p>';
+const NR5='<p>Im selben Lagerabschnitt dürfen keine Materialien lagern, die nach Art und Menge zur Entstehung oder schnellen Ausbreitung von Bränden beitragen können, z. B. Papier, Textilien, Holz, Holzwolle, Kartonagen, Folien oder brennbare Verpackungsfüllstoffe.</p><p>Ausgenommen sind Materialien, die für Lagerung und Transport eine Einheit mit den ortsbeweglichen Behältern bilden.</p>';
+const LAW=[[['1','4.1A'],'2. SprengV'],[['5.1C'],'GefStoffV Anhang I Nummer 5 sowie TRGS 511'],[['5.2'],'DGUV Vorschrift 13. Die Regelungen können grundsätzlich auch für selbstzersetzliche Gefahrstoffe angewendet werden, soweit dies ohne Zuordnung zu einer Gefahrgruppe möglich ist.'],[['7'],'AtG, StrlSchG und StrlSchV']];
+const NR={
+1:['Spezielle Vorschriften beachten',ks=>'<p>Die Anforderungen an die Zusammenlagerung stehen in diesen Vorschriften:</p><ul>'+LAW.flatMap(([c,t])=>c.filter(k=>ks.includes(k)).map(k=>`<li><b>${name(k)}:</b> ${t}</li>`)).join('')+'</ul>'],
+2:['Getrenntlagerung in Räumen genügt, wenn beides erfüllt ist',()=>'<ol type="a"><li>Es lagern höchstens 50 gefüllte Druckgasbehälter. Darunter sind höchstens 25 mit akut toxischen Gasen (Kat. 3, H331 oder Kat. 4, H332, nicht aber Kat. 1 oder 2, H330), entzündbaren Gasen oder oxidierenden Gasen.</li><li>Eine mindestens 2 m hohe Wand aus nichtbrennbaren Baustoffen trennt die Druckgasbehälter ab, und zwischen Wand und anderen brennbaren Lagergütern liegen mindestens 5 m Abstand.</li></ol><p>Sonst ist Separatlagerung erforderlich.</p>'],
+3:['Verschiedene Druckgase in einem Lagerraum',()=>'<ol type="a"><li>Entzündbare, oxidierende und akut toxische Gase (Kat. 3, H331): zusammen höchstens 150 Druckgasbehälter oder 15 Druckfässer. Inerte Gase zusätzlich in beliebiger Menge.</li><li>Entzündbare und inerte Gase: beliebige Menge.</li><li>Oxidierende und inerte Gase: beliebige Menge.</li><li>Akut toxische Gefahrstoffe und inerte Gase: beliebige Menge.</li><li>In den Fällen a bis c zusätzlich höchstens 15 Druckgasbehälter oder ein Druckfass mit akut toxischen Gasen, Kat. 1 und 2, H330. Größere Mengen von Druckgasbehältern mit akut toxischen Gasen sind separat zu lagern.</li><li>Zwischen Behältern mit entzündbaren und mit oxidierenden Gasen mindestens 2 m Abstand.</li></ol><p>Für die Lagerung im Freien bestehen keine Einschränkungen.</p>'],
+4:['Abhängig von der Gesamtmenge',()=>T13],
+5:['Keine brandfördernden Materialien im Lagerabschnitt',()=>NR5],
+6:['Keine wesentliche Gefährdungserhöhung',()=>'<p>Zusammenlagerung mit Gefahrstoffen anderer Lagerklassen mit Nr. 6 und mit anderen Materialien ist nur zulässig, wenn dadurch keine wesentliche Gefährdungserhöhung eintreten kann.</p><p>Vermeiden lässt sie sich durch <b>Getrenntlagerung</b>: ausreichender Abstand, Barrieren (z. B. Wände, Schränke aus nicht brennbarem Material, nicht brennbare Produkte der LGK 12 oder 13) oder getrennte Rückhalteeinrichtungen.</p>'],
+7:['Mit brennbaren Lagergütern: Mengen und Materialien beachten',()=>'<p>Beide Bedingungen gelten zusammen.</p><h3>Gesamtmenge</h3>'+T13+'<h3>Materialien (Erläuterung Nr. 5)</h3>'+NR5],
+8:['Abhängig von der Gesamtmenge',()=>rows([['bis 10 t','Keine Einschränkungen'],['bis 20 t','<b>In Gebäuden:</b> automatische Brandmeldeanlage.<br><b>Im Freien:</b> automatische Brandmeldeanlage oder Branderkennung und Brandmeldung durch stündliche Kontrollen mit Meldemöglichkeit (z. B. Telefon, Feuermelder, Funkgerät)'],['bis 50 t','Automatische Brandmeldeanlage <b>und</b> die Feuerwehr erreicht die Brandstelle innerhalb von zehn Minuten nach Alarmierung'],['bis 100 t','Automatische Feuerlöschanlage <b>oder</b> automatische Brandmeldeanlage in Verbindung mit einer nicht automatischen Feuerlöschanlage und einer anerkannten Werkfeuerwehr']])+'<p class="src">Gesamtmenge nach Tabelle 14. Für mehr als 100 t nennt die Tabelle keine Bedingung.</p>']};
+const LABEL={g:'Zusammenlagerung erlaubt',y:'Eingeschränkt erlaubt',r:'Separatlagerung erforderlich'};
+let sel=[null,null],active=0,shown=false,multi=false;
+
+const pairsOf=s=>s.flatMap((a,i)=>s.slice(i+1).map(b=>({a,b,v:cell(a,b)})));
+const worst=ps=>['r','y','g'].find(k=>ps.some(p=>kind(p.v)===k));
+const duo=p=>`${name(p.a)} und ${name(p.b)}`;
+
+// Beste Aufteilung: möglichst wenige Lagerabschnitte, dann möglichst wenige eingeschränkte Paare.
+// greenOnly: nur Paare mit "+" dürfen in denselben Abschnitt.
+function split(ks,greenOnly){
+  const bad=(a,b)=>{const c=kind(cell(a,b));return c==='r'||(greenOnly&&c==='y')},yel=(a,b)=>kind(cell(a,b))==='y'?1:0;
+  const deg=k=>ks.filter(o=>o!==k&&bad(k,o)).length,byDeg=[...ks].sort((a,b)=>deg(b)-deg(a));
+  const clique=[];for(const k of byDeg)if(clique.every(c=>bad(c,k)))clique.push(k);
+  const order=[...clique,...byDeg.filter(k=>!clique.includes(k))];
+  let best=null,bn=Infinity,by=Infinity;const g=[];
+  (function put(i,y){
+    if(g.length>bn||(g.length===bn&&y>=by))return;
+    if(i===order.length){bn=g.length;by=y;best=g.map(z=>[...z]);return}
+    const k=order[i],opts=g.filter(z=>!z.some(o=>bad(o,k))).map(z=>[z,z.reduce((n,o)=>n+yel(o,k),0)]).sort((a,b)=>a[1]-b[1]);
+    for(const [z,c] of opts){z.push(k);put(i+1,y+c);z.pop()}
+    g.push([k]);put(i+1,y);g.pop();
+  })(0,0);
+  const at=k=>K.indexOf(k);
+  return best.map(z=>z.sort((a,b)=>at(a)-at(b))).sort((a,b)=>b.length-a.length||at(a[0])-at(b[0]));
+}
+function drawSlots(){
+  $('slots').innerHTML=sel.length>3?`<div class="chips">${sel.map(k=>`<button class="chip" aria-label="${name(k)}, Auswahl ändern">${plate(k)}</button>`).join('')}</div>`:sel.map((k,i)=>`<div class="row"><button class="slot ${k?'':'empty'}" id="slot${i}" data-i="${i}">${k?plate(k):'<span class="plate">LGK</span>'}<span><small>${i+1}. Lagerklasse</small><b>${k?info(k)[1]:'Auswählen'}</b></span></button>${i===2?'<button class="x" id="del" aria-label="Dritte Lagerklasse entfernen">×</button>':''}</div>`).join('');
+  $('add').textContent=sel.length>3?`${sel.length} Lagerklassen, Auswahl ändern`:'+ Weitere Lagerklassen';
+  $('go').disabled=sel.includes(null);
+  $('reset').hidden=!sel.some(Boolean)&&sel.length<3;
+}
+// Erste Lagerklasse = Zeile, zweite = Spalte. Hervorgehoben wird nur das Ergebnisfeld.
+function drawMatrix(){
+  const ps=shown?pairsOf(sel):[],one=ps.length===1?ps[0]:null,hit=new Set(ps.map(p=>p.a+'|'+p.b));
+  const head=(k,scope)=>{const o=['10','11','12','13'].includes(k);return `<th scope="${scope}" class="${o?'opt':''}">${k}${o?'*':''}</th>`};
+  $('matrix').className='scroll'+(one?' one':'');
+  $('cross').hidden=!one;
+  $('cross').textContent=one?`Schnittpunkt: Zeile ${name(one.a)}, Spalte ${name(one.b)}, Eintrag ${kind(one.v)==='y'?'Nr. '+one.v:sign(one.v)} (${LABEL[kind(one.v)]})`:'';
+  $('matrix').innerHTML='<table><thead><tr><th>LGK</th>'+K.map(k=>head(k,'col')).join('')+'</tr></thead><tbody>'+K.map(a=>'<tr>'+head(a,'row')+K.map(b=>{const v=cell(a,b);return `<td class="${kind(v)}${hit.has(a+'|'+b)?' hit':''}">${sign(v)}</td>`}).join('')+'</tr>').join('')+'</tbody></table>';
+  if(shown)$('tab').open=true;
+  center();
+}
+function center(){const c=$('matrix').querySelector('td.hit');if(c)$('matrix').scrollLeft=c.offsetLeft-$('matrix').clientWidth/2+20}
+function pairRow(p){const c=kind(p.v);return `<div><div class="pair">${plate(p.a)}<i class="${c}"></i><span class="sym ${c}">${sign(p.v)}</span><i class="${c}"></i>${plate(p.b)}</div><p>${LABEL[c]}${c==='y'?', Nr. '+p.v:''}</p></div>`}
+function pairList(ps){
+  if(ps.length<4)return `<div class="pairs">${ps.map(pairRow).join('')}</div>`;
+  return ['g','y','r'].map(c=>{const mine=ps.filter(p=>kind(p.v)===c);return mine.length?`<details id="liste-${c}" ${mine.length<9?'open':''}><summary>${LABEL[c]}: ${mine.length} ${mine.length>1?'Paare':'Paar'}</summary><div class="pairs">${mine.map(pairRow).join('')}</div></details>`:''}).join('');
+}
+function zones(gs){
+  return '<div class="zones">'+gs.map((z,i)=>{
+    const y=pairsOf(z).filter(p=>kind(p.v)==='y'),nrs=[...new Set(y.map(p=>p.v))].sort();
+    const own=z.filter(k=>kind(cell(k,k))==='y');
+    return `<div class="zone ${z.length<2?'one':y.length?'y':'g0'}" data-z="${z}"><h3>Lagerabschnitt ${i+1}<span>${z.length<2?'Allein lagern':y.length?'Mit Bedingungen':'Ohne Einschränkung'}</span></h3><div>${z.map(plate).join('')}</div>${y.length?'<p>'+nrs.map(n=>`<b>Nr. ${n} beachten:</b> ${y.filter(p=>p.v===n).map(p=>`${p.a} mit ${p.b}`).join(', ')}`).join('<br>')+'</p>':''}${own.map(k=>`<details><summary>Mehrere Stoffe der ${name(k)}: Nr. ${cell(k,k)}</summary>${NR[cell(k,k)][1]([k])}</details>`).join('')}</div>`}).join('')+'</div>';
+}
+const count=n=>n===1?'ein Lagerabschnitt':n+' Lagerabschnitte';
+function bestOf(few,free){
+  const yel=gs=>gs.some(z=>pairsOf(z).some(p=>kind(p.v)==='y'));
+  let h='<section class="sec" id="beste"><h2>Beste Kombinationen</h2>';
+  if(!yel(few))return h+`<p>${few.length===1?'Alle Lagerklassen passen ohne Bedingungen in einen Lagerabschnitt.':`Erforderlich: mindestens ${count(few.length)}. Innerhalb der Abschnitte ist jedes Paar ohne Bedingungen erlaubt.`}</p>${zones(few)}</section>`;
+  return h+`<div class="few"><h3>Wenigste Lagerabschnitte: ${few.length}</h3><p>Dafür müssen die genannten Bedingungen erfüllt sein.</p>${zones(few)}</div><div class="alt"><h3>Ohne Bedingungen: ${count(free.length)}</h3><p>Innerhalb der Abschnitte ist jedes Paar nach Tabelle 12 uneingeschränkt erlaubt.</p>${zones(free)}</div></section>`;
+}
+function result(){
+  const ps=pairsOf(sel),w=worst(ps),red=ps.filter(p=>kind(p.v)==='r'),yel=ps.filter(p=>kind(p.v)==='y'),many=sel.length>2;
+  const uniq=[...new Set(sel)],few=many?split(uniq,false):null,free=many?split(uniq,true):null;
+  const say={g:many?`Alle ${sel.length} Lagerklassen dürfen grundsätzlich in einen Lagerabschnitt.`:'Die Lagerklassen dürfen grundsätzlich in einen Lagerabschnitt.',
+    y:'Zusammenlagerung ist nur unter den Bedingungen unten zulässig.',
+    r:many?`Nicht alle ${sel.length} Lagerklassen dürfen zusammen lagern. Erforderlich: mindestens ${count(few.length)}.`:'Die Lagerklassen gehören in unterschiedliche Lagerabschnitte.'}[w];
+  let h=`<div class="verdict ${w}"><span class="sym" aria-hidden="true">${{g:'+',y:'!',r:'−'}[w]}</span><h2>${LABEL[w]}</h2><p>${say}</p></div>`;
+  const list=`<section class="sec"><h2>${many?'Die Paare im Einzelnen':'Das Paar in Tabelle 12'}</h2>${pairList(ps)}</section>`;
+  if(many)h+='<div class="sum">'+[['g','erlaubt'],['y','eingeschränkt'],['r','separat']].map(([c,t])=>`<div style="--c:var(--${c})"><b>${ps.filter(p=>kind(p.v)===c).length}</b><small>Paare ${t}</small></div>`).join('')+'</div>';
+  h+=many?`<div class="duo">${bestOf(few,free)}${list}</div>`:list;
+  if(red.length)h+=`<section class="sec"><h2>Was Separatlagerung bedeutet</h2><p>${red.length<4?red.map(p=>`<b>${duo(p)}</b>`).join(', ')+': ':''}Lagerung in unterschiedlichen Lagerabschnitten mit einer Feuerwiderstandsdauer von mindestens 90 Minuten.</p><p>Auch ein Sicherheitsschrank mit einer Feuerwiderstandsfähigkeit von mindestens 90 Minuten gilt als Lagerabschnitt.</p><p class="src">Abschnitt 13.2 Absatz 5 und Abschnitt 2 Absatz 12</p></section>`;
+  if(yel.length){
+    const nrs=[...new Set(yel.map(p=>p.v))].sort();
+    h+=`<section class="sec"><h2>${many&&red.length?'Bedingungen für die gelben Paare':nrs.length>1?'Diese Bedingungen müssen erfüllt sein':'Diese Bedingung muss erfüllt sein'}</h2>`+nrs.map(n=>{const mine=yel.filter(p=>p.v===n),ks=[...new Set(mine.flatMap(p=>[p.a,p.b]))];const head=`<span class="sym y">${n}</span><b>${NR[n][0]}</b>`,body=`<p class="src">Gilt für ${[...new Set(mine.map(duo))].join(', ')}</p>${NR[n][1](ks)}`;return nrs.length<3?`<div class="cond"><header>${head}</header>${body}</div>`:`<details class="cond" id="nr-${n}"><summary>${head}</summary>${body}</details>`}).join('')+'</section>';
+  }
+  h+='<section class="sec"><h2>Vor dem Einlagern prüfen</h2>'+(w==='r'&&!many?'':'<p>Auch bei erlaubter Kombination dürfen Stoffe nicht zusammengelagert werden, wenn sie z. B.</p><ul><li>unterschiedliche Löschmittel benötigen,</li><li>unterschiedliche Temperaturbedingungen erfordern,</li><li>miteinander entzündbare oder giftige Gase bilden,</li><li>miteinander unter Entstehung eines Brandes reagieren.</li></ul><p>Hinweise geben das Sicherheitsdatenblatt (Abschnitte 5, 7 und 10) und Sätze wie EUH014, EUH029, EUH031, EUH032, P220, P223 und P420.</p>');
+  if(sel.includes('5.1B'))h+='<p><b>Chlorate und Perchlorate</b> sollen separat von brennbaren Stoffen gelagert werden, auch wenn sie der LGK 5.1B zugeordnet sind (Abschnitt 13.4 Absatz 2).</p>';
+  h+='<details id="ausn"><summary>Kleinmengen und Abweichungen</summary><ul><li>Bis 200 kg Gesamtmenge aller Gefahrstoffe brauchen die Maßnahmen aus Abschnitt 13 nicht ergriffen zu werden. Für Stoffe mit spezifischen gesetzlichen Lagervorschriften können andere Regelungen oder niedrigere Mengen gelten (13.1).</li><li>Abweichungen sind zulässig, wenn höchstens 400 kg lagern, davon höchstens 200 kg je Lagerklasse, Gefahrstoffe bis 200 kg in ein Lager der LGK 6.1C, 6.1D, 8A, 8B und 10 bis 13 hinzugelagert werden und keine Gefährdungserhöhung zu befürchten ist (13.4 Absatz 1).</li><li>Im Einzelfall kann aufgrund geeigneter Brandschutzkonzepte oder der Ergebnisse von Gefährdungsbeurteilungen abgewichen werden (13.4 Absatz 3).</li></ul></details></section>';
+  return h;
+}
+function render(jump){
+  drawSlots();drawMatrix();
+  $('out').hidden=!shown;$('start').hidden=shown;
+  $('out').innerHTML=shown?result():'';
+  if(jump){$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+}
+function drawList(){
+  const q=$('q').value.trim().toLowerCase().replace(/^lgk\s*/,'').replace(',','.').replace('–','-');
+  const code=LGK.filter(l=>l[0].toLowerCase().startsWith(q)),text=LGK.filter(l=>!code.includes(l)&&(l[1]+' '+l[2]).toLowerCase().includes(q));
+  const hits=q?[...code,...text]:LGK;
+  $('list').innerHTML=hits.map(l=>`<button data-k="${l[0]}"${multi?` aria-pressed="${sel.includes(l[0])}"`:''}>${plate(l[0])}<span><b>${l[1]}</b><small>${l[2]}</small></span>${multi?`<span class="tick" aria-hidden="true">${sel.includes(l[0])?'✓':''}</span>`:''}</button>`).join('')||'<p>Keine Lagerklasse gefunden. LGK 9 ist nicht besetzt.</p>';
+  if(!q)$('list').insertAdjacentHTML('beforeend','<p class="src">Kurzbeschreibungen nach dem Fließschema in Anhang 2. Maßgeblich ist das erste zutreffende Merkmal im Fließschema oder die Angabe im Sicherheitsdatenblatt (Abschnitt 7.2 oder 15).</p>');
+}
+function open(i){
+  multi=i<0;active=i;$('q').value='';if(multi)sel=sel.filter(Boolean);
+  $('dlg').classList.toggle('multi',multi);$('tools').hidden=!multi;$('close').textContent=multi?'Fertig':'Schließen';
+  title();drawList();$('dlg').showModal();$('list').scrollTop=0;if(matchMedia('(pointer:coarse)').matches)$('close').focus()}
+function title(){$('dt').textContent=multi?(sel.length?`${sel.length} ausgewählt`:'Lagerklassen wählen'):(active+1)+'. Lagerklasse wählen'}
+function relist(){const y=$('list').scrollTop;shown=false;title();drawList();$('list').scrollTop=y}
+
+$('slots').addEventListener('click',e=>{
+  if(e.target.closest('#del')){sel.pop();shown=false;render();$('add').focus();return}
+  if(e.target.closest('.chip'))return open(-1);
+  const s=e.target.closest('.slot');if(s)open(+s.dataset.i)});
+$('add').addEventListener('click',()=>open(-1));
+$('all').addEventListener('click',()=>{sel=K.filter(k=>k!=='10-13');relist()});
+$('none').addEventListener('click',()=>{sel=[];relist()});
+$('go').addEventListener('click',()=>{shown=true;render(true)});
+$('tab').addEventListener('toggle',center);
+$('reset').addEventListener('click',()=>{sel=[null,null];shown=false;render();$('slot0').focus()});
+$('q').addEventListener('input',drawList);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('list').querySelector('button')?.click()}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const k=b.dataset.k;
+  if(multi){sel=sel.includes(k)?sel.filter(o=>o!==k):[...sel,k].sort((a,b)=>K.indexOf(a)-K.indexOf(b));relist();$('list').querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true});return}
+  sel[active]=k;shown=false;$('dlg').close()});
+$('dlg').addEventListener('close',()=>{while(sel.length<2)sel.push(null);multi=false;render();
+  const n=sel.indexOf(null);(n<0?$('go'):$('slot'+n)).focus()});
+$('close').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+if(innerWidth>=1080)$('tab').open=true;
+// Startseite und Anwendungen; weitere Kacheln hier mit ihrem Hash eintragen
+const VIEWS={zusammenlagerung:'view-check'};
+const introEnd=()=>{document.body.classList.remove('play')};
+function show(hash,pop){
+  const id=VIEWS[hash]||'view-start';
+  if(!$(id).hidden)return;
+  for(const v of ['view-start',...Object.values(VIEWS)]){$(v).hidden=v!==id;$(v).classList.remove('pop')}
+  if(pop)$(id).classList.add('pop');
+  scrollTo(0,0);center();
+}
+const route=()=>location.hash.slice(1);
+addEventListener('hashchange',()=>show(route(),true));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();introEnd();
+  const h=a.getAttribute('href').slice(1);show(h,true);try{location.hash=h}catch{}
+  (h in VIEWS?document.querySelector('#view-check .back'):$('tile-check')).focus({preventScroll:true})});
+$('view-check').addEventListener('animationend',e=>{if(e.target===e.currentTarget)e.target.classList.remove('pop')});
+$('intro').addEventListener('click',introEnd);
+addEventListener('keydown',introEnd,{once:true});
+setTimeout(introEnd,3300);
+show(route());
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({sel:sel.length<2?[...sel,null,null].slice(0,2):sel,shown,view:$('view-check').hidden?'':'zusammenlagerung'}));
+const start=d=>{if(d?.sel){introEnd();show(d.view||'')}if(Array.isArray(d?.sel)&&d.sel.length>1&&d.sel.length<=K.length+2&&d.sel.every(k=>k===null||K.includes(k))){sel=d.sel;shown=!!d.shown&&!sel.includes(null)}render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>

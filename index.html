@@ -25,10 +25,10 @@ h1,h2,h3,p,ul,ol{margin:0}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .plate,.sym,td,th{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:12px max(16px,2.4vw);background:#fff;color:#252f77;border-bottom:3px solid #252f77}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:12px max(16px,2.4vw);background:light-dark(#fff,#12173a);color:light-dark(#252f77,#fff);border-bottom:3px solid light-dark(#252f77,#4d5bc0)}
 .logo{flex:none;display:block;width:216px;height:67px}
-.top h1{flex:1 0 auto;padding-left:24px;border-left:1px solid #c5c9de;font-size:22px;line-height:44px;font-weight:600}
-.top p{font-size:14px;color:#4f5670}
+.top h1{flex:1 0 auto;padding-left:24px;border-left:1px solid light-dark(#c5c9de,#4a5390);font-size:22px;line-height:44px;font-weight:600}
+.top p{font-size:14px;color:light-dark(#4f5670,#bcc4e6)}
 .app{display:grid;grid-template-columns:minmax(0,1fr)}
 .pick{background:var(--side);padding:20px max(16px,2.4vw) 16px;border-bottom:1px solid var(--line)}
 .pick h2{font-size:18px;font-weight:600;margin-bottom:12px}
@@ -145,9 +145,9 @@ dialog{margin:auto;border-radius:8px}}
 @media(min-width:1080px){
 .key{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.key div{grid-template-columns:minmax(0,1fr);gap:8px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}.duo .sec{border-bottom:0}.duo .sec:last-child{order:-1;border-right:1px solid var(--line)}}
-.home{display:block;color:#252f77}
-.back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #9aa0c4;border-radius:4px;color:#252f77;font-size:15px;font-weight:500;text-decoration:none}
-.back::before{content:"";width:8px;height:8px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg)}.back:hover{background:#eef0f8}
+.home{display:block;color:inherit}
+.back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid light-dark(#9aa0c4,#6f7ac0);border-radius:4px;color:inherit;font-size:15px;font-weight:500;text-decoration:none}
+.back::before{content:"";width:8px;height:8px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg)}.back:hover{background:light-dark(#eef0f8,#232b62)}
 @media(max-width:600px){.back{order:1;margin-left:auto}.top h1{order:2}.top p{order:3}}
 /* Startseite */
 .start{min-height:100vh;padding:28px max(16px,4vw) 32px;color:#fff;background:radial-gradient(120% 70% at 85% 0,#35429c 0,#1a225c 45%,#0c1130 100%)}

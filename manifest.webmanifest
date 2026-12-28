@@ -1,7 +1,7 @@
 {
   "name": "FfA Anwendungen",
   "short_name": "FfA",
-  "description": "Fachberatung für Arbeitssicherheit: Zusammenlagerungscheck nach TRGS 510",
+  "description": "Fachberatung für Arbeitssicherheit: Zusammenlagerungscheck nach TRGS 510 und Atemschutzcheck nach DGUV Regel 112-190",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

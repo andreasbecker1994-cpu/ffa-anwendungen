@@ -1,7 +1,7 @@
 {
   "name": "FfA Anwendungen",
   "short_name": "FfA",
-  "description": "Fachberatung für Arbeitssicherheit: Zusammenlagerungscheck nach TRGS 510, Atemschutzcheck nach DGUV Regel 112-190, Gehörschutzcheck nach DGUV Regel 112-194 und Hautschutz nach DGUV Information 212-017",
+  "description": "Fachberatung für Arbeitssicherheit: Zusammenlagerungscheck nach TRGS 510, Atemschutzcheck nach DGUV Regel 112-190, Gehörschutzcheck nach DGUV Regel 112-194, Hautschutz nach DGUV Information 212-017 und Handschutzcheck nach DGUV Regel 112-995",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

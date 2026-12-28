@@ -6,6 +6,7 @@ App der FfA Fachberatung für Arbeitssicherheit für Handy, Tablet und PC.
 - **Atemschutzcheck**: Mindestschutzniveau und geeignete Atemschutzgeräte nach DGUV Regel 112-190, Tabelle 2 und Abschnitt 11.1.4. Ersetzt keine Gefährdungsbeurteilung.
 - **Gehörschutzcheck**: Auslösewerte, nötiger Dämmwert und passende Gehörschutzarten nach DGUV Regel 112-194 (Ausgabe September 2024). Ersetzt keine Gefährdungsbeurteilung.
 - **Hautschutz**: Feuchtarbeit und Vorsorge, passende Hautmittel und Entwurf für den Hautschutzplan nach DGUV Information 212-017 (Ausgabe August 2026). Ersetzt keine Gefährdungsbeurteilung.
+- **Handschutzcheck**: Gefährdungen eingeben und passende Schutzhandschuhe mit Norm, Leistungsstufe und Größe ansehen, dazu ein Entwurf für die Betriebsanweisung nach DGUV Regel 112-995 (Fassung Oktober 2007) und heutigen Normen. Ersetzt keine Gefährdungsbeurteilung.
 
 Daten im Hautschutz: UV-Index vom Deutschen Wetterdienst (tägliche Kopie im Zweig `daten`) und von MET Norway (CC BY 4.0). Koordinaten der Postleitzahlen: WZB, Markus Konrad, [plz_geocoord](https://github.com/WZBSocialScienceCenter/plz_geocoord), Apache License 2.0, gerundet und gekürzt.
 

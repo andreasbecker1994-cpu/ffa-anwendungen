@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>OneNote-Test</title>
+<style>body{margin:0 auto;padding:24px;max-width:720px;background:#12183a;color:#fff;font:19px/1.5 system-ui,sans-serif}h1{font-size:28px;margin:0 0 8px}h2{font-size:22px;margin:32px 0 8px}a,button{display:block;box-sizing:border-box;width:100%;margin:12px 0;padding:18px;border:1px solid #a9b8e8;border-radius:16px;background:#33407a;color:#fff;font:600 21px system-ui,sans-serif;text-align:left;text-decoration:none}input{box-sizing:border-box;width:100%;padding:16px;border:1px solid #a9b8e8;border-radius:12px;background:#fff;color:#111;font-size:18px}</style></head><body>
+<h1>OneNote-Test</h1><p>Bitte jeden Knopf einmal antippen und danach hierher zurückkehren. Gesucht ist der Knopf, der OneNote ohne Fehlermeldung öffnet.</p>
+<a href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.microsoft.office.onenote;end">Knopf 1</a>
+<a href="android-app://com.microsoft.office.onenote">Knopf 2</a>
+<a href="intent://#Intent;package=com.microsoft.office.onenote;end">Knopf 3</a>
+<a href="intent:https://onedrive.live.com/#Intent;scheme=onenote;package=com.microsoft.office.onenote;end">Knopf 4</a>
+<a href="intent://www.onenote.com/notebooks#Intent;scheme=https;package=com.microsoft.office.onenote;end">Knopf 5</a>
+<a href="market://details?id=com.microsoft.office.onenote">Knopf 6 (Play Store, dort auf „Öffnen“)</a>
+<h2>Nur wenn 1 bis 5 nicht klappen</h2><p>In OneNote beim Notizbuch auf „Teilen“ und „Link kopieren“ tippen und den Link hier einfügen. Er bleibt auf diesem Gerät.</p>
+<input id="l" type="url" placeholder="Link zum Notizbuch" aria-label="Link zum Notizbuch"><button id="b">Knopf 7: Notizbuch öffnen</button><p id="m" role="status"></p>
+<script>document.getElementById('b').onclick=()=>{const v=document.getElementById('l').value.trim().replace(/^onenote:/,''),m=document.getElementById('m');if(!/^https:\/\//.test(v)){m.textContent='Bitte zuerst einen Link einfügen, der mit https:// beginnt.';return}m.textContent='';location.href='onenote:'+v}</script></body></html>

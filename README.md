@@ -8,6 +8,7 @@ App der FfA Fachberatung für Arbeitssicherheit für Handy, Tablet und PC.
 - **Hautschutz**: Feuchtarbeit und Vorsorge, passende Hautmittel und Entwurf für den Hautschutzplan nach DGUV Information 212-017 (Ausgabe August 2026). Ersetzt keine Gefährdungsbeurteilung.
 - **Handschutzcheck**: Gefährdungen eingeben und passende Schutzhandschuhe mit Norm, Leistungsstufe und Größe ansehen, dazu ein Entwurf für die Betriebsanweisung nach DGUV Regel 112-995 (Fassung Oktober 2007) und heutigen Normen. Ersetzt keine Gefährdungsbeurteilung.
 - **Notizen**: öffnet die OneNote-App auf dem Gerät. Es werden keine Daten übertragen.
+- **Kunden und Berichte**: Firmenname und Bereich anlegen, aus jedem Check einen Bericht erstellen, ändern, speichern und als PDF ausgeben oder an die E-Mail-App übergeben. Alles bleibt auf dem Gerät.
 
 Stoffsuche im Zusammenlagerungscheck: Einstufungen aus der Verordnung (EG) Nr. 1272/2008, Anhang VI, konsolidierte Fassung vom 1. Januar 2027 (© Europäische Union, EUR-Lex, bearbeitet; verbindlich ist nur das Amtsblatt der EU). Lagerklassen daraus abgeleitet nach TRGS 510, Anhang 2. Stoffnamen und Nummern für die Links zu den Datenblättern: Verlinkungsliste der GESTIS-Stoffdatenbank (IFA/DGUV).
 
